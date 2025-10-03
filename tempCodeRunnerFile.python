@@ -1,0 +1,21 @@
+# save as `laptop_listener.py`
+import serial
+import os
+
+# Configure serial port (check COM port in Arduino IDE)
+ser = serial.Serial('COM3', 115200)  # Windows
+# ser = serial.Serial('/dev/ttyUSB0', 115200)  # Linux/Mac
+
+while True:
+    if ser.in_waiting:
+        command = ser.readline().decode().strip()
+        print("Received:", command)
+        
+        if command == "OPEN_NOTEPAD":
+            os.system("notepad.exe")  # Windows
+            # os.system("gedit")      # Linux
+            # os.system("open -a TextEdit")  # Mac
+            
+        elif command == "PLAY_MUSIC":
+            os.system("start vlc")    # Windows
+            # os.system("vlc")        # Linux/Mac
